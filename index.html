@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MotoClub La Paz</title>
+<meta name="claude:search" content="Sitio web de un motoclub de montaña en estilo oscuro: foto grupal a pantalla completa en la portada, salidas del club, su escala de cinco niveles (big trail, adventure, trail, enduro técnico y hard enduro), álbumes de fotos de las aventuras que se abren en un visor a pantalla completa, videos, eventos, experiencias por color de dificultad, historia y un mapa privado de rutas KML, KMZ o GPX solo para miembros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--b1:#0d0d0d;--b2:#1c1c1c;--card:#161616;--ink:#ffffffe0;--mute:#ffffff8c;--line:#ffffff17;--or:#f86506;--or2:#ff7a1f}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Russo One",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.08;margin:0;color:#fff}
+h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:.04em}
+h3{font-size:19px;letter-spacing:.04em}
+p{margin:0}
+a{color:inherit;text-decoration:none}img,svg{display:block;max-width:100%}
+.sec{padding:clamp(56px,7vw,96px) max(4vw,16px)}
+.wrap{max-width:1200px;margin:auto}
+.eb{color:var(--or);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.lead{color:var(--mute);font-size:15px;margin-top:12px;max-width:62ch}
+.hd{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:end;margin-bottom:34px}
+.cut{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 28px;background:var(--or);color:#fff;font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.btn:hover{background:var(--or2)}
+.btn.gh{background:#ffffff12;color:#fff}.btn.gh:hover{background:#ffffff22}
+.out{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px;border:1px solid #ffffff2a;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.out:hover{border-color:#fff}
+:focus-visible{outline:2px solid var(--or2);outline-offset:3px}
+input,select,textarea{font:16px Inter,sans-serif;min-height:46px;padding:10px 12px;border:1px solid #ffffff22;background:#0d0d0d;color:#fff;width:100%}
+label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:16px 0 6px}
+.note{font-size:13px;color:var(--mute)}
+.pill{display:inline-block;font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;color:#fff}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;height:56px;background:#0a0a0ae6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(4vw,16px)}
+.logo{position:absolute;left:max(4vw,16px);top:8px;z-index:2}
+.logo img{width:86px;height:86px;border-radius:50%;background:#fff;box-shadow:0 6px 24px #000a;transition:width .2s,height .2s}
+.nav.sm .logo img{width:42px;height:42px}
+.links{display:flex;gap:30px;margin:0 auto 0 clamp(120px,14vw,200px)}
+.links a{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffffff73;padding:18px 0}
+.links a:hover,.links a.on{color:#fff}
+.right{display:flex;gap:10px;align-items:center;margin-left:auto}
+.sq{display:grid;place-items:center;width:46px;height:38px;background:#ffffff12;color:#fff;font:700 13px Inter,sans-serif;letter-spacing:.08em;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.right .btn{min-height:38px;padding:8px 24px}
+@media(max-width:960px){.links{display:none}}
+@media(max-width:520px){.right .btn{padding:8px 14px;letter-spacing:.06em}.sq.lang{display:none}.logo img{width:64px;height:64px}}
+
+/* intro */
+.intro{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#111}
+.intro>svg{position:absolute;inset:0;width:100%;height:100%}
+.intro .dim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#0000 30%,#000a 100%),linear-gradient(#0000 60%,#0a0a0a)}
+.big{position:absolute;left:0;right:0;top:46%;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:0 max(8vw,16px);pointer-events:none}
+.big div{display:flex;flex-direction:column}
+.big b{font:400 clamp(56px,9.5vw,140px)/.9 "Russo One",sans-serif;color:#fff;text-shadow:0 6px 30px #0007}
+.big .o{color:transparent;-webkit-text-stroke:2px #fff;text-shadow:none}
+.big span{color:var(--or);font:700 clamp(11px,1.15vw,16px) Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;margin-top:12px;white-space:nowrap}
+.big .r{align-items:flex-end;text-align:right}
+@media(max-width:700px){.big{flex-direction:column;top:38%}.big .r{align-items:flex-start;text-align:left}}
+.cue{position:absolute;left:50%;bottom:26px;translate:-50% 0;color:#fff9;font:600 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+
+/* trio */
+.trio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr);border-bottom:1px solid var(--line);background:var(--b1)}
+.trio>div{padding:22px;border-right:1px solid var(--line)}
+.trio>div:last-child{border-right:0}
+.difs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.difs button{font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;background:#ffffff0d;color:#ffffff99;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+.difs button.on{color:#fff}
+.prof{background:#141414;height:clamp(260px,38vw,520px);position:relative;overflow:hidden}
+.prof svg{width:100%;height:100%}
+.prof .nm{position:absolute;left:16px;top:14px;font:400 18px "Russo One",sans-serif;text-transform:uppercase;color:#fff}
+.prof .lk{position:absolute;right:12px;top:12px;font-size:12px;color:var(--mute);background:#0009;padding:4px 8px}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.st div{background:#ffffff0a;padding:10px 12px;clip-path:polygon(0 0,100% 0,100% 100%,8px 100%,0 calc(100% - 8px))}
+.st small{display:block;font:600 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.st b{font:700 20px Inter,sans-serif;color:#fff}.st em{font-style:normal;font-size:12px;color:var(--mute);margin-left:3px}
+.vert{position:relative;display:flex;gap:14px;align-items:center;height:100%}
+.vs{flex:1;height:clamp(340px,48vw,640px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.vs>div{height:100%;scroll-snap-align:start;position:relative}
+.vs svg{width:100%;height:100%}
+.vs .cap{position:absolute;left:14px;bottom:14px;right:14px;background:#000a;padding:10px 12px;font-size:14px}
+.varr{display:flex;flex-direction:column;gap:8px}
+.varr button{width:36px;height:36px;background:#ffffff12;color:#fff;display:grid;place-items:center}
+.varr span{font-size:12px;color:var(--mute);text-align:center}
+.svc{display:flex;flex-direction:column;gap:14px;height:100%}
+.svc a{position:relative;flex:1;min-height:200px;overflow:hidden;display:block}
+.svc svg{position:absolute;inset:0;width:100%;height:100%}
+.svc .t{position:absolute;left:18px;right:70px;bottom:18px}
+.svc .t p{font-size:13px;color:#ffffffc0;margin-top:6px}
+.svc .ar{position:absolute;right:16px;bottom:18px;width:34px;height:34px;border:1px solid #ffffff55;display:grid;place-items:center;color:#fff}
+@media(max-width:1000px){.trio{grid-template-columns:1fr 1fr}.trio>div:last-child{grid-column:1/-1;border-top:1px solid var(--line)}.svc{flex-direction:row}}
+@media(max-width:640px){.trio{grid-template-columns:1fr}.trio>div{border-right:0;border-bottom:1px solid var(--line)}.svc{flex-direction:column}}
+.cta1{display:flex;justify-content:center;padding:28px 16px;border-bottom:1px solid var(--line);background:var(--b1)}
+
+/* disciplinas */
+.dsc{background:var(--b1);text-align:center}
+.dsc h2{font-size:clamp(24px,2.6vw,32px)}
+.dsc .sub{color:var(--mute);letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin-top:8px}
+.stage{display:grid;grid-template-columns:auto minmax(0,560px) auto;gap:20px;align-items:center;justify-content:center;margin:26px auto 0}
+.stage .art{height:clamp(220px,30vw,340px);background:radial-gradient(circle at 50% 60%,#f8650655,#0000 60%),#111}
+.stage .art svg{width:100%;height:100%}
+.stage>button{width:40px;height:56px;background:#ffffff0d;color:#fff;font-size:20px}
+.specs{display:flex;flex-wrap:wrap;justify-content:center;gap:36px;margin:22px 0 26px}
+.specs b{font:700 28px Inter,sans-serif;color:#fff}.specs em{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-left:4px}
+.pager{font-size:12px;color:var(--mute);letter-spacing:.12em;margin-top:10px}
+
+/* incluye */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tiles article{background:var(--b2);padding:30px;border:1px solid var(--line)}
+.ico{width:54px;height:54px;background:#f8650626;display:grid;place-items:center;margin-bottom:30px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.ico svg{width:24px;height:24px;stroke:var(--or);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tiles h3{margin-bottom:10px}.tiles p{color:var(--mute)}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}}
+
+/* videos */
+.yt{background:#040404}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vids a{position:relative;aspect-ratio:16/10;overflow:hidden;display:block}
+.vids svg{width:100%;height:100%}
+.vids .pl{position:absolute;left:50%;top:50%;translate:-50% -50%;width:56px;height:40px;background:var(--or);display:grid;place-items:center;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.vids .vt{position:absolute;left:14px;top:12px;font:400 clamp(20px,2.4vw,30px)/1 "Russo One",sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px #000}
+@media(max-width:800px){.vids{grid-template-columns:1fr}}
+
+/* eventos */
+.ev{background:var(--b2)}
+.evs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.evs article{background:var(--card);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:8px}
+.evs .d{font:400 44px/1 "Russo One",sans-serif;color:var(--or)}
+.evs .m{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.evs p{color:var(--mute);font-size:14px;flex:1}
+@media(max-width:1000px){.evs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.evs{grid-template-columns:1fr}}
+
+/* redes */
+.tt{background:#040404}
+.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.reels a{position:relative;aspect-ratio:9/14;overflow:hidden;display:block;background:#111}
+.reels svg{width:100%;height:100%}
+.reels .pl{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:46px;height:46px;border-radius:50%;background:#fffc;display:grid;place-items:center}
+@media(max-width:800px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* experiencias */
+.ex{background:#0d0d0d}
+.exps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.exps article{background:var(--b2);border:1px solid var(--line);display:flex;flex-direction:column}
+.exps .im{position:relative;aspect-ratio:16/10}
+.exps .im svg{width:100%;height:100%}
+.exps .im .pill{position:absolute;left:12px;top:12px}
+.exps .im .tg{position:absolute;right:12px;top:12px;background:#000a;font-size:12px;padding:3px 8px}
+.exps .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.exps .bd h3{font:600 15px Inter,sans-serif;letter-spacing:.06em}
+.exps .mt{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mute)}.exps .mt b{color:#fff}
+.exps p{font-size:14px;color:var(--mute)}
+.exps .go{margin-top:auto;align-self:flex-start;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
+@media(max-width:900px){.exps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.exps{grid-template-columns:1fr}}
+.warn{display:flex;gap:16px;align-items:flex-start;margin-top:22px;padding:18px 20px;background:var(--b2);border-left:3px solid var(--or);font-size:14px;color:var(--mute)}
+.warn b{color:#fff}
+
+/* historia */
+.hi{background:var(--b2)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.hgrid .txt p{color:var(--mute);margin-top:14px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tl div{background:var(--card);border:1px solid var(--line);padding:20px}
+.tl b{display:block;font:400 22px "Russo One",sans-serif;color:var(--or);margin-bottom:6px}
+.tl span{font-size:14px;color:var(--mute)}
+@media(max-width:800px){.hgrid{grid-template-columns:1fr}}
+
+/* mapa */
+.mp{background:var(--b2);border-top:1px solid var(--line)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.mgrid h2{font-size:clamp(34px,4vw,48px)}
+.mgrid .lead{margin:16px 0 26px}
+.mgrid svg{width:100%}
+@media(max-width:800px){.mgrid{grid-template-columns:1fr}}
+
+/* club / faq */
+.club{background:#f2f2f2;color:#111}
+.club h2,.club h3{color:#111}
+.ben{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:56px}
+.ben article{background:#fff;padding:28px;border:1px solid #e4e4e4}
+.ben h2{font:600 22px Inter,sans-serif;letter-spacing:.06em;margin:10px 0}
+.ben p{color:#555}
+@media(max-width:800px){.ben{grid-template-columns:1fr}}
+.faqb{background:#111;color:var(--ink);padding:clamp(28px,4vw,48px)}
+.faqb h2{font:600 28px Inter,sans-serif;letter-spacing:.06em;color:#fff;margin-bottom:12px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:600;color:#fff;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--or);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);padding-bottom:16px}
+.join{text-align:center;padding-top:56px}
+.join h2{font:600 clamp(28px,3.5vw,40px) Inter,sans-serif;letter-spacing:.06em;margin-bottom:22px}
+
+/* miembros */
+#miembros{display:none;background:#0d0d0d;border-top:1px solid var(--line)}
+#miembros.in{display:block}
+.apphead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.appgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.appgrid{grid-template-columns:1fr}}
+.list{display:flex;flex-direction:column;gap:8px}
+.list button{background:var(--b2);border:1px solid var(--line);text-align:left;display:block;width:100%;padding:12px 14px;color:#fff;font-weight:600}
+.list button.sel{border-color:var(--or)}
+.list button small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.map{background:#161616;border:1px solid var(--line)}
+.map svg{width:100%;height:auto;aspect-ratio:16/10}
+.stats{display:flex;flex-wrap:wrap;gap:24px;padding:14px 18px;border-top:1px solid var(--line)}
+.stats b{display:block;font:700 26px Inter,sans-serif;color:#fff}
+.drop{border:1px dashed #ffffff40;padding:18px;text-align:center;margin-top:12px}
+.drop.on{border-color:var(--or);background:#f8650614}
+
+/* modales */
+dialog{border:1px solid var(--line);padding:0;background:#141414;color:var(--ink);width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px)}
+dialog::backdrop{background:#000c}
+dialog form,.done{padding:28px}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.x{width:44px;height:44px;font-size:24px;color:#fff;background:#ffffff12}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg label{margin:0;border:1px solid #ffffff22;padding:12px 14px;cursor:pointer;color:#fff;letter-spacing:.08em}
+.seg label small{display:block;font-weight:400;color:var(--mute);text-transform:none;letter-spacing:0;font-size:13px;margin-top:4px}
+.seg input{position:absolute;opacity:0;width:1px;min-height:0}
+.seg label:has(input:checked){border-color:var(--or);background:#f8650614}
+.done{display:none}
+.done pre{white-space:pre-wrap;background:#0a0a0a;padding:14px;font:14px/1.6 Inter,sans-serif;margin:14px 0}
+
+/* footer */
+footer{background:var(--b2);border-top:1px solid var(--line);padding:56px max(4vw,16px) 30px}
+.fc{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:30px;max-width:1200px;margin:auto}
+.fc img{width:96px;height:96px;border-radius:50%;background:#fff;margin-bottom:16px}
+.fc>div>p{color:var(--mute);font-size:14px;max-width:30ch}
+.fc h4{margin:0 0 14px;font:600 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffffff4d}
+.fc a{display:block;font-size:14px;color:#ffffffb0;padding:3px 0}.fc a:hover{color:#fff}
+.fb{max-width:1200px;margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;font-size:13px;color:#ffffff4d}
+.soc{display:flex;gap:8px}
+.soc a{width:40px;height:40px;border:1px solid #ffffff22;display:grid;place-items:center;color:#ffffffb0}
+.soc svg{width:17px;height:17px;fill:currentColor}
+@media(max-width:800px){.fc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.fc{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo img{transition:none}}
+/* fotos */
+.intro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.intro .dim{background:linear-gradient(#0009,#0000 34%,#0000 62%,#0a0a0a)}
+.intro .big{top:max(100px,13%)}
+.intro .big span{color:#fff;text-shadow:0 1px 3px #000c,0 2px 14px #000a}
+.vs img,.svc a>img,.vids a>img,.reels a>img,.exps .im>img,.stage .art img{width:100%;height:100%;object-fit:cover}
+.svc a>img{position:absolute;inset:0}
+.svc a::before,.vids a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#0000 15%,#000c 62%,#000e)}
+.vids a::before{background:linear-gradient(#000a,#0000 60%)}
+.svc .t,.svc .ar,.vids .vt,.vids .pl{z-index:2}
+.stage .art{height:clamp(220px,34vw,400px)}
+.hfoto{margin-top:26px;aspect-ratio:3/2;overflow:hidden}.hfoto img{width:100%;height:100%;object-fit:cover}
+/* albumes */
+.alb{background:#0d0d0d;border-top:1px solid var(--line)}
+.albs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.albs button{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;text-align:left;padding:0;background:#111}
+.albs img{width:100%;height:100%;object-fit:cover;transition:scale .3s ease-out}
+@media(hover:hover){.albs button:hover img{scale:1.04}}
+.albs button::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#000d)}
+.albs .t{position:absolute;z-index:1;left:18px;right:18px;bottom:16px}
+.albs .t b{display:block;font:400 20px/1.15 "Russo One",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#fff}
+.albs .t span{font-size:14px;color:#ffffffc8}
+.albs button:focus-visible{outline-offset:-4px}
+@media(max-width:900px){.albs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.albs{grid-template-columns:1fr}}
+#dAlb{width:100vw;max-width:none;height:100dvh;max-height:none;border:0;background:#050505;margin:0;overflow:hidden}
+#dAlb[open]{display:flex;flex-direction:column}
+.ah{display:flex;align-items:center;gap:14px;padding:12px max(3vw,14px)}
+.ah h2{font-size:clamp(17px,2.2vw,24px)}.ah p{font-size:14px;color:var(--mute)}.ah .x{margin-left:auto;flex:none}
+.av{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.av::-webkit-scrollbar{display:none}
+.av img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always}
+.af{display:flex;align-items:center;justify-content:center;gap:18px;padding:12px}
+.af button{width:52px;height:44px;background:#ffffff14;color:#fff;font-size:20px}
+.af button:disabled{opacity:.3;cursor:default}
+.af span{min-width:64px;text-align:center;font-size:14px;color:#ffffffc8;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.albs img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#inicio" aria-label="MotoClub La Paz, inicio"><img src="logo.jpg" alt="" width="86" height="86"></a>
+  <nav class="links" aria-label="Secciones"><a href="#inicio" class="on">Inicio</a><a href="#salidas">Salidas</a><a href="#albumes">Álbumes</a><a href="#experiencias">Experiencias</a><a href="#eventos">Eventos</a><a href="#historia">Historia</a></nav>
+  <div class="right">
+    <span class="sq lang" title="Idioma">ES</span>
+    <button class="sq" id="openLogin" aria-label="Ingreso de miembros"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></button>
+    <button class="btn" data-ride>Rueda con nosotros</button>
+  </div>
+</header>
+
+<main>
+<section class="intro" id="inicio">
+  <img src="fotos/portada.jpg" alt="Pilotos del MotoClub La Paz reunidos con sus motos de enduro en un mirador de montaña" width="2400" height="1800" fetchpriority="high">
+  <div class="dim"></div>
+  <div class="big" aria-label="Rodar La Paz">
+    <div><b>RODAR</b><span>Touring · Adventure · Trail</span></div>
+    <div class="r"><b class="o">LA PAZ</b><span>Enduro · Hard Enduro</span></div>
+  </div>
+  <div class="cue">Desliza</div>
+</section>
+
+<section class="trio" id="salidas">
+  <div>
+    <div class="difs" id="difs"></div>
+    <div class="prof cut"><span class="nm" id="pName"></span><span class="lk">Ruta privada del club</span><svg id="pSvg" viewBox="0 0 400 300" preserveAspectRatio="none" aria-label="Perfil de altura de la experiencia"></svg></div>
+    <div class="st" id="pSt"></div>
+  </div>
+  <div>
+    <div class="vert">
+      <div class="vs cut" id="vs">
+        <div><img src="fotos/enduro-3.jpg" alt="Piloto de enduro en un sendero entre arbustos" loading="lazy" ><div class="cap">Salida de enduro con el club</div></div>
+        <div><img src="fotos/amigos-4.jpg" alt="Dos pilotos bajando una ladera de piedra" loading="lazy" ><div class="cap">Enduro técnico: bajada de piedra</div></div>
+        <div><img src="fotos/enero-2.jpg" alt="Tres motos adventure frente a una montaña verde" loading="lazy" ><div class="cap">Adventure con el club</div></div>
+      </div>
+      <div class="varr"><button id="vUp" aria-label="Anterior">▲</button><span id="vN">1/3</span><button id="vDn" aria-label="Siguiente">▼</button></div>
+    </div>
+  </div>
+  <div class="svc">
+    <a href="#" class="cut" data-ride data-tipo="grupo"><img src="fotos/mayo-4-m.jpg" alt="" loading="lazy" ><div class="t"><h3>Salida del club</h3><p>Únete a una de nuestras salidas programadas, siempre en grupo y por nivel</p></div><span class="ar">→</span></a>
+    <a href="#" class="cut" data-ride data-tipo="coordinada"><img src="fotos/enduro-5-m.jpg" alt="" loading="lazy" ><div class="t"><h3>Visita coordinada</h3><p>¿Llegas en otra fecha o con amigos? Coordinamos con un miembro del club</p></div><span class="ar">→</span></a>
+  </div>
+</section>
+
+<section class="sec dsc"><div class="wrap">
+  <h2 id="dT"></h2>
+  <div class="sub" id="dS"></div>
+  <div class="stage"><button id="dPrev" aria-label="Modalidad anterior">‹</button><div class="art cut" id="dArt"></div><button id="dNext" aria-label="Modalidad siguiente">›</button></div>
+  <div class="pager" id="dN"></div>
+  <div class="specs" id="dSpecs"></div>
+  <button class="btn" data-ride>Rueda con nosotros</button>
+</div></section>
+
+<section class="sec" style="background:var(--b1);border-top:1px solid var(--line)"><div class="wrap">
+  <div class="eb">El club</div>
+  <h2>Cómo te acompañamos</h2>
+  <p class="lead">Salidas para todos los niveles en La Paz. Tú traes tu moto, nosotros conocemos la montaña.</p>
+  <div class="tiles" id="tiles" style="margin-top:34px"></div>
+</div></section>
+
+<section class="sec alb" id="albumes"><div class="wrap">
+  <div class="eb">Álbumes</div>
+  <div class="hd"><div><h2>Nuestras aventuras</h2><p class="lead">Fotos de las salidas del club. Toca un álbum para verlo completo.</p></div></div>
+  <div class="albs" id="albs"></div>
+</div></section>
+<section class="sec yt"><div class="wrap">
+  <div class="eb">Vive la aventura</div>
+  <div class="hd"><div><h2>Míranos en YouTube</h2><p class="lead">Salidas del club, entrenamientos y retos en la montaña. Canal por definir.</p></div></div>
+  <div class="vids" id="vids"></div>
+</div></section>
+
+<section class="sec ev" id="eventos"><div class="wrap">
+  <div class="eb">Calendario</div>
+  <div class="hd"><h2>Próximas salidas</h2><a class="out" href="#club">Ver todas →</a></div>
+  <div class="evs" id="evs"></div>
+  <p class="note" style="margin-top:14px">Fechas de ejemplo. El club publicará su calendario real.</p>
+</div></section>
+
+<section class="sec tt"><div class="wrap">
+  <div class="eb">Síguenos en TikTok</div>
+  <div class="hd"><div><h2>Motos, tierra y altura</h2><p class="lead">Clips de cada salida. Cuenta por definir.</p></div><a class="out" href="https://www.tiktok.com/">Seguir al club</a></div>
+  <div class="reels" id="reels"></div>
+</div></section>
+
+<section class="sec ex" id="experiencias"><div class="wrap">
+  <div class="eb">Experiencias</div>
+  <div class="hd"><h2>Experiencias destacadas</h2><a class="out" href="#club">Ver todas →</a></div>
+  <div class="exps" id="exps"></div>
+  <div class="warn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f86506" stroke-width="2" aria-hidden="true"><path d="M12 2 L21 6 V12 C21 17 17 21 12 22 C7 21 3 17 3 12 V6 Z"/><path d="M8 12 l3 3 5-6"/></svg>
+  <div><b>Las rutas del club no se publican.</b> Muchas pasan por zonas de altura, quebradas y caminos sin señal. Por seguridad solo las ven los miembros y siempre salimos en grupo. Experiencias de ejemplo, el club definirá las reales.</div></div>
+</div></section>
+
+<section class="sec hi" id="historia"><div class="wrap hgrid">
+  <div class="txt">
+    <div class="eb">Comunidad</div>
+    <h2>Nuestra historia</h2>
+    <p>Pronto contaremos aquí la historia completa del club, con sus fundadores y sus primeras salidas.</p>
+    <p>El MotoClub La Paz nació de un grupo de amigos que querían recorrer la montaña de forma segura y compartida. Con los años sumó pilotos de touring, adventure, trail, enduro y hard enduro.</p>
+    <div class="hfoto cut"><img src="fotos/mayo-2-m.jpg" alt="Miembros del club celebrando junto a sus motos" loading="lazy" ></div>
+  </div>
+  <div class="tl">
+    <div><b>Fundación</b><span>Primera salida del grupo fundador.</span></div>
+    <div><b>Primeros eventos</b><span>Las primeras rodadas abiertas del club.</span></div>
+    <div><b>Enduro</b><span>Se forma el grupo de enduro y hard enduro.</span></div>
+    <div><b>Hoy</b><span>Miembros activos y salidas cada mes.</span></div>
+  </div>
+</div></section>
+
+<section class="sec mp" id="mapa"><div class="wrap mgrid">
+  <div>
+    <div class="eb">Mapa de miembros</div>
+    <h2>Todas las rutas.<br>Un solo mapa.</h2>
+    <p class="lead">La base de rutas del MotoClub La Paz: cada track de Google Earth o GPS, con distancia, altura y nivel. Solo para miembros aprobados por la directiva.</p>
+    <button class="btn" id="openMap">Abrir el mapa</button>
+  </div>
+  <svg class="cut" viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" fill="#2a2d33"/><path d="M0 260 C80 230 120 280 200 250 C280 220 300 150 380 140 C460 130 520 170 600 150 V400 H0Z" fill="#33373e"/><path d="M0 120 C100 90 160 140 260 110 C360 80 420 40 600 60" fill="none" stroke="#3d424a" stroke-width="30"/><g fill="none" stroke="#ffffff1a"><path d="M60 0 V400 M180 0 V400 M300 0 V400 M420 0 V400 M540 0 V400 M0 80 H600 M0 200 H600 M0 320 H600"/></g><path d="M70 320 C140 280 170 300 230 240 C280 190 330 220 380 170 C420 130 480 150 540 100" fill="none" stroke="#f86506" stroke-width="3" opacity=".55"/><path d="M100 140 C170 170 240 120 320 130 C400 140 430 90 500 70" fill="none" stroke="#3fae4a" stroke-width="3" opacity=".5"/><path d="M120 360 C200 330 260 350 330 300" fill="none" stroke="#2d7fe0" stroke-width="3" opacity=".5"/><rect x="220" y="150" width="160" height="100" fill="#0a0a0acc"/><rect x="284" y="168" width="32" height="26" fill="#f86506"/><path d="M290 168 V160 a10 10 0 0 1 20 0 V168" fill="none" stroke="#f86506" stroke-width="4"/><text x="300" y="226" fill="#fff" font-size="13" font-family="Inter" font-weight="600" letter-spacing="2" text-anchor="middle">SOLO MIEMBROS</text></svg>
+</div></section>
+
+<section class="sec" id="miembros"><div class="wrap">
+  <div class="apphead"><div><div class="eb">Área de miembros · demostración con rutas inventadas</div><h2>Rutas del club</h2></div><button class="btn gh" id="logout">Salir</button></div>
+  <div class="appgrid">
+    <div>
+      <label for="filt" style="margin-top:0">Modalidad</label>
+      <select id="filt"><option value="">Todas</option><option>Nivel 1 · Big Trail / Touring</option><option>Nivel 2 · Adventure</option><option>Nivel 3 · Trail / Rally</option><option>Nivel 4 · Enduro Técnico</option><option>Nivel 5 · Hard Enduro</option></select>
+      <div class="list" id="rList" style="margin-top:14px"></div>
+      <div class="drop" id="drop"><b>Subir ruta</b><br><span class="note">Arrastra un archivo KML, KMZ o GPX, o elígelo</span><input type="file" id="file" accept=".kml,.kmz,.gpx" style="margin-top:10px"></div>
+      <p class="note" style="margin-top:8px">Es una demostración: las rutas que subas se quedan solo en tu navegador y nadie más las ve.</p>
+    </div>
+    <div class="map"><svg id="mapSvg" viewBox="0 0 800 500" role="img" aria-label="Mapa de la ruta seleccionada"></svg><div class="stats" id="stats"></div></div>
+  </div>
+</div></section>
+
+<section class="sec club" id="club"><div class="wrap">
+  <div class="ben">
+    <article><div class="eb">Rutas</div><h2>Toda la base de rutas del club</h2><p>Los tracks privados del club con nivel, época recomendada y notas de seguridad.</p></article>
+    <article><div class="eb">Salidas</div><h2>Salidas solo para miembros</h2><p>El calendario completo, capacitaciones y rodadas durante todo el año.</p></article>
+    <article><div class="eb">Terreno</div><h2>Información y guías del club</h2><p>Estado de los caminos y avisos de quienes salieron hace poco.</p></article>
+  </div>
+  <div class="faqb"><h2>Preguntas frecuentes</h2><div id="faq"></div></div>
+  <div class="join"><h2>¿Listo para rodar<br>con el club?</h2><button class="btn" data-ride data-tipo="miembro">Quiero ser miembro</button></div>
+</div></section>
+</main>
+
+<footer>
+  <div class="fc">
+    <div><img src="logo.jpg" alt="Logo MotoClub La Paz" width="96" height="96"><p>Las rutas de La Paz se ruedan con el club. Nunca salgas solo a la montaña.</p></div>
+    <div><h4>Rodar</h4><a href="#experiencias">Experiencias</a><a href="#eventos">Eventos</a></div>
+    <div><h4>Comunidad</h4><a href="#salidas">Salidas</a><a href="#club">Hazte miembro</a><a href="#historia">Historia</a><a href="#albumes">Álbumes</a></div>
+    <div><h4>Contacto</h4><a href="https://wa.me/">WhatsApp</a><a href="https://www.youtube.com/">YouTube</a><a href="https://www.instagram.com/">Instagram</a><a href="https://www.tiktok.com/">TikTok</a><a href="https://www.facebook.com/">Facebook</a></div>
+  </div>
+  <div class="fb"><span>© <span id="yr"></span> MotoClub La Paz. La Paz, Bolivia.</span>
+    <div class="soc">
+      <a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg></a>
+      <a href="https://www.youtube.com/" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22 8s-.2-1.6-.8-2.3c-.8-.8-1.7-.8-2.1-.9C16.2 4.6 12 4.6 12 4.6s-4.2 0-7.1.2c-.4.1-1.3.1-2.1.9C2.2 6.4 2 8 2 8s-.2 1.9-.2 3.8v1.7c0 1.9.2 3.8.2 3.8s.2 1.6.8 2.3c.8.8 1.9.8 2.4.9 1.7.2 6.8.2 6.8.2s4.2 0 7.1-.2c.4-.1 1.3-.1 2.1-.9.6-.7.8-2.3.8-2.3s.2-1.9.2-3.8v-1.7C22.2 9.9 22 8 22 8ZM9.9 15.1V8.9l5.4 3.1-5.4 3.1Z"/></svg></a>
+      <a href="https://wa.me/" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></a>
+      <a href="https://www.tiktok.com/" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16 3c.3 2.2 1.7 3.7 4 4v3c-1.5 0-2.9-.4-4-1.1V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3h3Z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dRide" aria-labelledby="rideT">
+  <form id="rideForm" method="dialog">
+    <div class="mtop"><h2 id="rideT" style="font-size:26px">Rueda con nosotros</h2><button type="button" class="x" data-close aria-label="Cerrar">×</button></div>
+    <p class="note" style="margin-top:8px">Cuéntanos de ti y te respondemos para ver en qué salida puedes acompañarnos.</p>
+    <label>¿Qué te interesa?</label>
+    <div class="seg">
+      <label><input type="radio" name="tipo" value="grupo" checked>Salida del club<small>Unirme a una fecha programada</small></label>
+      <label><input type="radio" name="tipo" value="coordinada">Visita coordinada<small>Otra fecha o con amigos</small></label>
+    </div>
+    <label for="rDisc">Modalidad</label><select id="rDisc"><option>Nivel 1 · Big Trail / Touring</option><option>Nivel 2 · Adventure</option><option>Nivel 3 · Trail / Rally</option><option>Nivel 4 · Enduro Técnico</option><option>Nivel 5 · Hard Enduro</option></select>
+    <label for="rMoto">Tu moto y experiencia</label><input id="rMoto" placeholder="Ej.: KTM 350 EXC, 4 años en enduro">
+    <label for="rFecha">¿Cuándo estarás en La Paz?</label><input id="rFecha" placeholder="Ej.: del 10 al 15 de marzo">
+    <label for="rName">Nombre</label><input id="rName" autocomplete="name">
+    <label for="rCont">WhatsApp o correo</label><input id="rCont" autocomplete="email">
+    <div style="margin-top:22px"><button class="btn" type="submit">Preparar mensaje</button></div>
+  </form>
+  <div class="done" id="rideDone">
+    <div class="mtop"><h2 style="font-size:24px">Tu mensaje está listo</h2><button type="button" class="x" data-close aria-label="Cerrar">×</button></div>
+    <p class="note" style="margin-top:8px">Cuando el club tenga su número, este botón abrirá WhatsApp con el texto. Por ahora puedes copiarlo.</p>
+    <pre id="rideTxt"></pre>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="copyRide" type="button">Copiar mensaje</button><a class="btn gh" href="https://wa.me/">Abrir WhatsApp</a></div>
+  </div>
+</dialog>
+
+<dialog id="dAlb" aria-labelledby="aT">
+  <div class="ah"><div><h2 id="aT"></h2><p id="aD"></p></div><button type="button" class="x" data-close aria-label="Cerrar álbum">×</button></div>
+  <div class="av" id="aV" tabindex="0" aria-label="Fotos del álbum"></div>
+  <div class="af"><button type="button" id="aP" aria-label="Foto anterior">←</button><span id="aN" aria-live="polite"></span><button type="button" id="aS" aria-label="Foto siguiente">→</button></div>
+</dialog>
+<dialog id="dLogin" aria-labelledby="logT">
+  <form id="loginForm" method="dialog">
+    <div class="mtop"><h2 id="logT" style="font-size:26px">Miembros</h2><button type="button" class="x" data-close aria-label="Cerrar">×</button></div>
+    <p style="margin-top:14px">El área de miembros está en construcción. Cuando esté lista, cada cuenta será aprobada por la directiva y ahí vivirá la base privada de rutas del club.</p>
+    <p class="note" style="margin-top:10px">Mientras tanto puedes ver una demostración con rutas inventadas: no contiene rutas reales del club.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px"><button class="btn" type="submit">Ver demostración</button><button class="btn gh" type="button" id="reqBtn" data-ride data-tipo="miembro">Quiero ser miembro</button></div>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+const DIF={gris:['#7d8a96','N1 Big Trail'],verde:['#3fae4a','N2 Adventure'],azul:['#2d7fe0','N3 Trail / Rally'],naranja:['#f86506','N4 Enduro Técnico'],rojo:['#e0362d','N5 Hard Enduro'],negro:['#e0362d','N5 Hard Enduro']};
+const pill=k=>`<span class="pill" style="background:${DIF[k][0]}${k==='negro'?';outline:1px solid #fff4':''}">${DIF[k][1]}</span>`;
+$('yr').textContent=new Date().getFullYear();
+const nav=$('nav');addEventListener('scroll',()=>nav.classList.toggle('sm',scrollY>60),{passive:true});
+
+/* experiencias (sin ubicaciones) */
+const EX=[
+ {n:'Gran ruta de altura',k:'gris',d:'Nivel 1 · Big Trail / Touring',t:'Día completo',a:'4.700',km:'250',x:'Asfalto y caminos principales largos entre el altiplano y la cordillera.',sky:'#ffc58f',g:'#555',seed:5},
+ {n:'Travesía de altura',k:'verde',d:'Nivel 2 · Adventure',t:'Día completo',a:'4.700',km:'180',x:'Caminos de tierra sobre los 4.000 metros, lagunas y glaciares.',sky:'#ff8a2a',g:'#4a4a4a',seed:2},
+ {n:'Bajada a los valles',k:'azul',d:'Nivel 3 · Trail / Rally',t:'Día completo',a:'4.200',km:'120',x:'De la puna fría al clima templado en una jornada.',sky:'#f86506',g:'#3c3c3c',seed:3},
+ {n:'Zetas y trepadas',k:'naranja',d:'Nivel 4 · Enduro Técnico',t:'Día completo',a:'4.300',km:'45',x:'Trepadas y bajadas exigentes con curvas cerradas. Embrague y tracción.',sky:'#c24d00',g:'#2b2b2b',seed:1},
+ {n:'Reto extremo',k:'rojo',d:'Nivel 5 · Hard Enduro',t:'Día completo',a:'4.000',km:'40',x:'Pendientes extremas, piedras y pasos de no retorno con apoyo del grupo.',sky:'#c24d00',g:'#2b2b2b',seed:4}];
+/* tarjeta de perfil */
+let ek=0;
+const prof=i=>{ek=i;const e=EX[i];
+ $('difs').innerHTML=EX.map((x,j)=>`<button data-k="${j}" class="${j===i?'on':''}" style="${j===i?'background:'+DIF[x.k][0]:''}">${DIF[x.k][1]}</button>`).join('');
+ $('pName').textContent=e.n;
+ let p='',W=400,H=300;for(let j=0;j<=40;j++){const y=H*.35+H*.35*Math.sin(j/6+e.seed)*Math.cos(j/11+e.seed*1.7);p+=(j?'L':'M')+(j*W/40)+' '+y.toFixed(1)}
+ $('pSvg').innerHTML=`<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${DIF[e.k][0]}" stop-opacity=".45"/><stop offset="1" stop-color="${DIF[e.k][0]}" stop-opacity="0"/></linearGradient></defs><g stroke="#ffffff0d">${[60,120,180,240].map(y=>`<line x1="0" x2="400" y1="${y}" y2="${y}"/>`).join('')}</g><path d="${p}L400 300L0 300Z" fill="url(#pg)"/><path d="${p}" fill="none" stroke="${e.k==='negro'?'#fff':DIF[e.k][0]}" stroke-width="3" vector-effect="non-scaling-stroke"/>`;
+ $('pSt').innerHTML=`<div><small>Duración</small><b>${e.t}</b></div><div><small>Altura máx.</small><b>${e.a}</b><em>m</em></div><div><small>Nivel</small><b style="font-size:15px">${DIF[e.k][1]}</b></div>`};
+$('difs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)prof(+b.dataset.k)});
+prof(0);
+
+/* slider vertical */
+const vs=$('vs');let vi=0;
+const vgo=i=>{vi=(i+3)%3;vs.scrollTo({top:vi*vs.clientHeight,behavior:RM});$('vN').textContent=(vi+1)+'/3'};
+$('vUp').onclick=()=>vgo(vi-1);$('vDn').onclick=()=>vgo(vi+1);
+vs.addEventListener('scroll',()=>{const i=Math.round(vs.scrollTop/vs.clientHeight);if(i!==vi){vi=i;$('vN').textContent=(vi+1)+'/3'}},{passive:true});
+
+/* disciplinas */
+const bike=(c,r)=>`<svg viewBox="0 0 400 260" aria-hidden="true"><ellipse cx="200" cy="226" rx="150" ry="12" fill="#000" opacity=".6"/><g transform="translate(200 150) rotate(${r}) translate(-200 -150)"><circle cx="110" cy="180" r="44" fill="none" stroke="#1b1b1b" stroke-width="16"/><circle cx="290" cy="180" r="44" fill="none" stroke="#1b1b1b" stroke-width="16"/><circle cx="110" cy="180" r="44" fill="none" stroke="#444" stroke-width="3"/><circle cx="290" cy="180" r="44" fill="none" stroke="#444" stroke-width="3"/><path d="M110 180 L180 120 L260 118 L290 180" fill="none" stroke="#2b2b2b" stroke-width="12"/><path d="M150 112 L260 104 L290 124 L190 136 Z" fill="${c}"/><path d="M180 140 L240 140 L232 172 L190 172 Z" fill="#333"/><path d="M262 104 L300 82 L310 98" fill="none" stroke="#1b1b1b" stroke-width="7"/><path d="M286 122 L296 180" stroke="#888" stroke-width="7"/><path d="M120 120 L160 108 L170 120 L130 128Z" fill="#f2f2f2"/></g></svg>`;
+const DS=[
+ {n:'Nivel 1 · Big Trail / Touring',s:'Asfalto y caminos principales largos, sin dificultad técnica',f:'dic-2',y:60,sp:[['Asfalto','y caminos principales'],['Largo','recorrido'],['Big Trail','motos aptas']]},
+ {n:'Nivel 2 · Adventure',s:'Ripio y tierra ancha, pendientes suaves',f:'dic-1',y:60,sp:[['<15','% pendiente'],['Ripio','y tierra ancha'],['Motos grandes · ATV/UTV','motos aptas']]},
+ {n:'Nivel 3 · Trail / Rally',s:'Trochas rápidas y caminos rotos, ritmo dinámico',f:'enduro-2',y:78,sp:[['15–24','% pendiente'],['Dinámico','ritmo'],['Dual Sport · Enduro · ATV/UTV','motos aptas']]},
+ {n:'Nivel 4 · Enduro Técnico',s:'Senderos estrechos, zanjas y zetas cerradas',f:'amigos-4',y:55,sp:[['25–38','% pendiente'],['Zetas','y zanjas'],['Enduro · Dual Sport ligera','motos aptas']]},
+ {n:'Nivel 5 · Hard Enduro',s:'Trialeras extremas y tramos de no retorno',f:'nieve-1',y:55,sp:[['>38','% pendiente'],['No retorno','tramos'],['Enduro pura con mousse','motos aptas']]}];
+let di=0;const DN=DS.length;
+const dgo=i=>{di=(i+DN)%DN;const d=DS[di];$('dT').textContent='Modalidades del club';$('dS').textContent=d.n+' · '+d.s;$('dArt').innerHTML=`<img src="fotos/${d.f}.jpg" alt="${d.n}" style="object-position:50% ${d.y}%">`;$('dN').textContent=(di+1)+' / '+DN;$('dSpecs').innerHTML=d.sp.map(([a,b])=>`<div><b>${esc(a)}</b><em>${b}</em></div>`).join('')};
+$('dPrev').onclick=()=>dgo(di-1);$('dNext').onclick=()=>dgo(di+1);dgo(0);
+
+/* incluye */
+const IC={casco:'<path d="M4 15a8 8 0 0 1 16 0v3H4z"/><path d="M4 15h10"/>',moto:'<circle cx="6" cy="16" r="3"/><circle cx="18" cy="16" r="3"/><path d="M6 16l4-6h5l3 6M12 10l-1-3h3"/>',monte:'<path d="M3 20l6-10 4 6 2-3 6 7z"/><path d="M8 12l1-2 1 2"/>',nivel:'<path d="M3 20l5-6 4 3 8-10"/><path d="M14 7h6v6"/>',grupo:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c1-4 3.5-6 6-6s5 2 6 6M14 20c.5-3 2-4.5 3-4.5s3 1.5 4 4.5"/>',cam:'<rect x="3" y="7" width="13" height="10" rx="1"/><path d="M16 11l5-3v8l-5-3"/>'};
+const TI=[['casco','Equipo y seguridad','Te decimos qué equipo llevar y revisamos juntos que estés listo.'],['moto','Lista para la altura','Consejos para preparar la moto sobre los 4.000 metros.'],['monte','Joyas de La Paz','Cordillera, altiplano y valles que el club conoce bien.'],['grupo','En grupo','Un piloto abre y otro cierra. Nadie se queda atrás.'],['nivel','Rodar y aprender','Técnica compartida en el camino, para todos los niveles.'],['cam','Recuerdo de la salida','Fotos y videos de la jornada en las redes del club.']];
+$('tiles').innerHTML=TI.map(([i,h,p])=>`<article class="cut"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg></div><h3>${h}</h3><p>${p}</p></article>`).join('');
+
+/* escenas para miniaturas */
+const scene=(sky,g,h,seed)=>`<svg viewBox="0 0 400 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="${h}" fill="${sky}"/><path d="M0 ${h*.55} L${80+seed*15} ${h*.3} L${160} ${h*.48} L${250-seed*10} ${h*.22} L${330} ${h*.45} L400 ${h*.35} V${h} H0Z" fill="${g}" opacity=".8"/><path d="M${240-seed*10} ${h*.26} L${250-seed*10} ${h*.22} L${262-seed*10} ${h*.28}Z" fill="#fff"/><path d="M0 ${h*.8} C130 ${h*.7} 260 ${h*.85} 400 ${h*.74} V${h} H0Z" fill="#1b1b1b"/></svg>`;
+$('vids').innerHTML=[['Salida de enduro','#f86506','#3c3c3c'],['Únete al club','#ff8a2a','#4a4a4a'],['Hermoso pero duro','#c24d00','#2b2b2b']].map(([t,a,b],i)=>`<a class="cut" href="https://www.youtube.com/"><img src="fotos/${['mayo-3','amigos-3','enduro-1'][i]}-m.jpg" alt="" loading="lazy"><span class="vt">${t}</span><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span></a>`).join('');
+$('reels').innerHTML=[['#ffc58f','#555'],['#f86506','#333'],['#ff8a2a','#4a4a4a'],['#c24d00','#2b2b2b']].map(([a,b],i)=>`<a class="cut" href="https://www.tiktok.com/" aria-label="Video del club en TikTok"><img src="fotos/${['nieve-1','enduro-2','dic-2','enduro-6'][i]}-m.jpg" alt="" loading="lazy"><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#111"/></svg></span></a>`).join('');
+
+/* eventos */
+const now=new Date(),mes=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const EV=[[0,27,'Rodada de fin de año','Salida abierta a miembros e invitados.','azul'],[1,10,'Taller de técnica de enduro','Postura, frenado y subidas.','verde'],[1,24,'Salida técnica de grupo','Solo pilotos con experiencia.','rojo'],[2,7,'Travesía de altura','Día completo de Adventure.','naranja']];
+$('evs').innerHTML=EV.map(([m,d,n,x,k])=>{let t=new Date(now.getFullYear(),now.getMonth()+m,d);if(t<now)t=new Date(t.getFullYear(),t.getMonth()+1,d);return `<article class="cut"><div class="d">${t.getDate()}</div><div class="m">${mes[t.getMonth()]} ${t.getFullYear()}</div><h3>${n}</h3><p>${x}</p><div>${pill(k)}</div></article>`}).join('');
+
+/* experiencias destacadas */
+$('exps').innerHTML=EX.slice(1,4).map((e,i)=>`<article class="cut"><div class="im"><img src="fotos/${['dic-1','enero-1','enduro-4'][i]}-m.jpg" alt="" loading="lazy">${pill(e.k)}<span class="tg">${e.d}</span></div><div class="bd"><h3>${e.n}</h3><div class="mt"><span>⏱ <b>${e.t}</b></span><span>▲ <b>${e.a}</b> m</span></div><p>${e.x}</p><button class="go" data-ride data-exp="${esc(e.n)}" data-disc="${esc(e.d)}">Quiero ir →</button></div></article>`).join('');
+
+/* albumes: para agregar uno, sube las fotos a fotos/ (nombre.jpg y nombre-m.jpg de 720 px) y suma una linea */
+const ALB=[
+ {n:'Gran rodada grupal',f:'Mayo 2026',c:'mayo-3',p:['mayo-1','mayo-2','mayo-3','mayo-4']},
+ {n:'Enduro en la montaña',f:'Marzo a octubre 2026',c:'nieve-1',p:['nieve-1','enduro-1','enduro-2','enduro-3','enduro-4','enduro-5','enduro-6']},
+ {n:'Adventure entre valles',f:'Enero 2026',c:'enero-1',p:['enero-1','enero-2','enero-3']},
+ {n:'Ruta adventure de fin de año',f:'Diciembre 2025',c:'dic-1',p:['dic-1','dic-2','dic-3']},
+ {n:'Competencia y premiación',f:'Noviembre 2025',c:'comp-1',p:['comp-1','comp-2']},
+ {n:'Amigos de ruta',f:'Octubre y noviembre 2025',c:'amigos-1',p:['amigos-1','amigos-2','amigos-3','amigos-4']}];
+$('albs').innerHTML=ALB.map((a,i)=>`<button class="cut" data-alb="${i}"><img src="fotos/${a.c}-m.jpg" alt="" loading="lazy"><span class="t"><b>${a.n}</b><span>${a.f} · ${a.p.length} fotos</span></span></button>`).join('');
+const dA=$('dAlb'),aV=$('aV');let ai=0,an=0;
+const acount=()=>{$('aN').textContent=(ai+1)+' / '+an;$('aP').disabled=ai===0;$('aS').disabled=ai===an-1};
+const ago=i=>{i=Math.max(0,Math.min(an-1,i));aV.scrollTo({left:i*aV.clientWidth,behavior:RM})};
+$('albs').addEventListener('click',e=>{const b=e.target.closest('[data-alb]');if(!b)return;const a=ALB[+b.dataset.alb];
+ $('aT').textContent=a.n;$('aD').textContent=a.f;ai=0;an=a.p.length;
+ aV.innerHTML=a.p.map((p,i)=>`<img src="fotos/${p}.jpg" alt="${a.n}, foto ${i+1} de ${an}"${i>1?' loading="lazy"':''}>`).join('');
+ dA.showModal();aV.scrollLeft=0;acount();aV.focus()});
+aV.addEventListener('scroll',()=>{const i=Math.round(aV.scrollLeft/aV.clientWidth);if(i!==ai){ai=i;acount()}},{passive:true});
+$('aP').onclick=()=>ago(ai-1);$('aS').onclick=()=>ago(ai+1);
+dA.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();ago(ai+d)}});
+/* faq */
+const FQ=[['¿Puedo hacer las rutas por mi cuenta?','No las compartimos. Muchas pasan por zonas de altura y sin señal, por eso siempre salimos en grupo con miembros del club.'],['¿Qué nivel necesito?','Depende de la salida. Cada experiencia tiene su color de dificultad; cuéntanos tu experiencia y te recomendamos una.'],['¿Necesito moto propia?','Sí, salimos con moto propia. Si vienes de afuera, escríbenos y te orientamos.'],['¿Cómo me hago miembro?','Envía tu solicitud. La directiva la revisa, te conoce en una salida y aprueba tu acceso al área de miembros.']];
+$('faq').innerHTML=FQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* modales */
+const dR=$('dRide'),dL=$('dLogin');
+const open=d=>{try{d.showModal()}catch(e){d.setAttribute('open','')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ride]');if(b){e.preventDefault();$('rideForm').style.display='';$('rideDone').style.display='none';
+  if(b.dataset.tipo&&b.dataset.tipo!=='miembro'){const r=document.querySelector(`input[name=tipo][value=${b.dataset.tipo}]`);if(r)r.checked=true}
+  if(b.dataset.disc)$('rDisc').value=b.dataset.disc;
+  dR.dataset.exp=b.dataset.exp||'';dR.dataset.miembro=b.dataset.tipo==='miembro'?'1':'';
+  $('rideT').textContent=b.dataset.tipo==='miembro'?'Quiero ser miembro':'Rueda con nosotros';open(dR)}
+  const c=e.target.closest('[data-close]');if(c)c.closest('dialog').close()});
+for(const d of [dR,dL])d.addEventListener('click',e=>{if(e.target===d)d.close()});
+$('rideForm').addEventListener('submit',e=>{e.preventDefault();
+  const t=document.querySelector('input[name=tipo]:checked').value;
+  const L=[`Hola MotoClub La Paz, soy ${$('rName').value||'(nombre)'}.`,dR.dataset.miembro?'Me gustaría ser miembro del club.':(t==='grupo'?'Me gustaría acompañarlos en una salida del club.':'Me gustaría coordinar una visita para rodar con ustedes.'),dR.dataset.exp?`Me interesa la experiencia: ${dR.dataset.exp}.`:'',`Modalidad: ${$('rDisc').value}.`,$('rMoto').value?`Moto y experiencia: ${$('rMoto').value}.`:'',$('rFecha').value?`Fechas: ${$('rFecha').value}.`:'',$('rCont').value?`Contacto: ${$('rCont').value}.`:''];
+  $('rideTxt').textContent=L.filter(Boolean).join('\n');$('rideForm').style.display='none';$('rideDone').style.display='block'});
+$('copyRide').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('rideTxt').textContent);$('copyRide').textContent='Copiado'}catch(e){$('copyRide').textContent='Selecciona el texto para copiarlo'}});
+
+
+const mem=$('miembros');
+const rad=x=>x*Math.PI/180;
+const hav=(a,b)=>{const R=6371,dl=rad(b[1]-a[1]),dp=rad(b[0]-a[0]);const h=Math.sin(dl/2)**2+Math.cos(rad(a[1]))*Math.cos(rad(b[1]))*Math.sin(dp/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+/* track sintético de ejemplo (no corresponde a un lugar real) */
+const synth=(seed,n,amp,elev0,elevAmp)=>{const p=[];let x=0,y=0;for(let i=0;i<n;i++){x+=0.0008+0.0004*Math.sin(i/7+seed);y+=amp*Math.sin(i/9+seed*2)+0.0002*Math.cos(i/3);p.push([x,y,elev0+elevAmp*Math.sin(i/n*Math.PI+seed)])}return p};
+let routes=[
+ {n:'Ruta de ejemplo A',d:'Nivel 2 · Adventure',s:'Ejemplo',pts:synth(1,160,0.0009,3900,500)},
+ {n:'Ruta de ejemplo B',d:'Nivel 3 · Trail / Rally',s:'Ejemplo',pts:synth(2.5,120,0.0015,3200,700)},
+ {n:'Ruta de ejemplo C',d:'Nivel 5 · Hard Enduro',s:'Ejemplo',pts:synth(4,90,0.002,2800,600)}];
+let sel=0;
+try{const saved=JSON.parse(localStorage.getItem('mclp-routes')||'[]');if(Array.isArray(saved))routes=routes.concat(saved)}catch(e){}
+
+function draw(){
+  const svg=$('mapSvg'),r=routes[sel];
+  if(!r){svg.innerHTML='';$('stats').innerHTML='';return}
+  const P=r.pts,W=800,H=500,pad=40;
+  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const k=Math.cos(rad((y0+y1)/2));
+  const sx=(x1-x0)*k||1e-6,sy=(y1-y0)||1e-6,s=Math.min((W-2*pad)/sx,(H-2*pad)/sy);
+  const ox=(W-sx*s)/2,oy=(H-sy*s)/2;
+  const pt=p=>[(ox+(p[0]-x0)*k*s).toFixed(1),(H-oy-(p[1]-y0)*s).toFixed(1)];
+  const d=P.map((p,i)=>(i?'L':'M')+pt(p).join(' ')).join('');
+  let grid='';for(let i=1;i<8;i++)grid+=`<line x1="${i*100}" y1="0" x2="${i*100}" y2="${H}" stroke="#ffffff10"/>`;for(let i=1;i<5;i++)grid+=`<line x1="0" y1="${i*100}" x2="${W}" y2="${i*100}" stroke="#ffffff10"/>`;
+  const a=pt(P[0]),b=pt(P[P.length-1]);
+  svg.innerHTML=`<rect width="${W}" height="${H}" fill="#3c3c3c"/>${grid}<path d="${d}" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="9" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f86506" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${a[0]}" cy="${a[1]}" r="9" fill="#4caf50" stroke="#fff" stroke-width="3"/><circle cx="${b[0]}" cy="${b[1]}" r="9" fill="#f86506" stroke="#fff" stroke-width="3"/><text x="${+a[0]+14}" y="${+a[1]+5}" fill="#fff" font-size="16" font-family="Barlow">Inicio</text><text x="${+b[0]+14}" y="${+b[1]+5}" fill="#fff" font-size="16" font-family="Barlow">Fin</text>`;
+  let km=0,up=0;for(let i=1;i<P.length;i++){km+=hav(P[i-1],P[i]);const dz=(P[i][2]||0)-(P[i-1][2]||0);if(dz>0)up+=dz}
+  const el=P.map(p=>p[2]).filter(v=>v);const mx=el.length?Math.max(...el):null;
+  $('stats').innerHTML=`<div><span class="note" style="color:#b5b5b5">Distancia</span><b>${km.toFixed(1)} km</b></div>`+(mx?`<div><span class="note" style="color:#b5b5b5">Altura máxima</span><b>${Math.round(mx).toLocaleString('es-BO')} m</b></div><div><span class="note" style="color:#b5b5b5">Desnivel positivo</span><b>${Math.round(up).toLocaleString('es-BO')} m</b></div>`:'')+`<div><span class="note" style="color:#b5b5b5">Puntos</span><b>${P.length}</b></div>`;
+}
+function list(){
+  const f=$('filt').value;
+  $('rList').innerHTML=routes.map((r,i)=>(!f||r.d===f||r.d==='Sin clasificar')?`<button data-i="${i}" class="${i===sel?'sel':''}">${esc(r.n)}<small>${esc(r.d)} · ${esc(r.s)}</small></button>`:'').join('');
+}
+$('rList').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){sel=+b.dataset.i;list();draw()}});
+$('filt').addEventListener('change',list);
+
+function parse(text,name){
+  const doc=new DOMParser().parseFromString(text,'application/xml');
+  let pts=[];
+  const gpx=doc.querySelectorAll('trkpt,rtept');
+  if(gpx.length){gpx.forEach(n=>{const e=n.getElementsByTagName('ele')[0];pts.push([+n.getAttribute('lon'),+n.getAttribute('lat'),e?+e.textContent:0])})}
+  else{
+    for(const c of doc.getElementsByTagName('coordinates')){c.textContent.trim().split(/\s+/).forEach(t=>{const v=t.split(',').map(Number);if(v.length>=2&&!isNaN(v[0]))pts.push([v[0],v[1],v[2]||0])})}
+    if(!pts.length)for(const c of doc.getElementsByTagName('gx:coord')){const v=c.textContent.trim().split(/\s+/).map(Number);pts.push([v[0],v[1],v[2]||0])}
+  }
+  const nm=(doc.querySelector('name')||{}).textContent||name.replace(/\.(kml|kmz|gpx)$/i,'');
+  return {n:nm.trim().slice(0,80)||name,d:'Sin clasificar',s:'Subida por ti',pts};
+}
+async function load(file){
+  try{
+    let txt;
+    if(/\.kmz$/i.test(file.name)){
+      if(!window.JSZip)throw new Error('zip');
+      const z=await JSZip.loadAsync(file);const k=Object.keys(z.files).find(f=>/\.kml$/i.test(f));
+      if(!k)throw new Error('nokml');txt=await z.files[k].async('string');
+    }else txt=await file.text();
+    const r=parse(txt,file.name);
+    if(r.pts.length<2){$('drop').querySelector('.note').textContent='No encontramos un recorrido en ese archivo.';return}
+    routes.push(r);sel=routes.length-1;$('filt').value='';list();draw();
+    try{localStorage.setItem('mclp-routes',JSON.stringify(routes.filter(x=>x.s==='Subida por ti')))}catch(e){}
+    $('drop').querySelector('.note').textContent='Listo: '+r.n;
+  }catch(e){$('drop').querySelector('.note').textContent='No pudimos leer ese archivo.'}
+}
+$('file').addEventListener('change',e=>{if(e.target.files[0])load(e.target.files[0])});
+const dz=$('drop');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('on')});
+dz.addEventListener('dragleave',()=>dz.classList.remove('on'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('on');if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])});
+
+
+function enter(){mem.classList.add('in');list();draw();try{sessionStorage.setItem('mclp-in','1')}catch(x){}}
+const askLogin=()=>{if(mem.classList.contains('in'))mem.scrollIntoView({behavior:RM});else open(dL)};
+$('openLogin').onclick=askLogin;$('openMap').onclick=askLogin;
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();dL.close();enter();setTimeout(()=>mem.scrollIntoView({behavior:RM}),50)});
+$('reqBtn').addEventListener('click',()=>dL.close());
+$('logout').addEventListener('click',()=>{mem.classList.remove('in');try{sessionStorage.removeItem('mclp-in')}catch(x){}$('mapa').scrollIntoView({behavior:RM})});
+try{if(sessionStorage.getItem('mclp-in'))enter()}catch(x){}
+}
+</script>
+</body>
+</html>
